@@ -56,9 +56,11 @@ Al terminar la ejecución, Cypress genera  y guarda automáticamentela evidencia
 
 ## Consideraciones para la implementación
 
-- **Manejo de Errores Externos:** El sitio de Liverpool carga scripts de terceros que a veces lanzan excepciones no capturadas. Agregué un `Cypress.on('uncaught:exception', ...)` en `e2e.ts` para evitar que las pruebas fallen por errores ajenos al flujo.
-- **Selección de Tallas:** En el flujo de la bolsa (TC3), implementé una lógica para detectar tallas disponibles antes de agregar al carrito, ya que los productos suelen agotarse dinámicamente.
-- **Selectores:** Prioricé el uso de atributos visibles y estables para evitar que la prueba se rompa fácilmente por cambios menores en el DOM.
+- **Sitio dinámico:** Liverpool es un sitio que cambia bastante según el producto, la disponibilidad, promociones, etc. Por eso algunas validaciones no dependen de un solo elemento muy específico.
+
+- **Errores externos del sitio:** Durante las pruebas aparecieron errores de scripts y servicios externos que no forman parte del flujo, para evitar errores falsos; se controlaron desde la configuración global de Cypress.
+
+- **Selección de talla:** En el flujo de agregar a la bolsa se mostrarion distintos comportamientos como que en algunos productos la talla ya venía seleccionada, en otros era visible directamente y en otros era necesario abrir primero el selector de talla y elegir una talla disponible.
 
 ## Sitio utilizado para las pruebas (liverpool.com.mx)
 https://www.liverpool.com.mx/
